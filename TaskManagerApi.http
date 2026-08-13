@@ -1,0 +1,65 @@
+@baseUrl = http://localhost:5253/api
+
+### Create a category
+POST {{baseUrl}}/categories
+Content-Type: application/json
+
+{
+  "name": "Work",
+  "description": "Work related tasks"
+}
+
+### Get all categories
+GET {{baseUrl}}/categories
+
+### Create a task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Finish API documentation",
+  "description": "Write README and Swagger annotations",
+  "priority": "High",
+  "status": "Pending",
+  "dueDate": "2026-08-20T00:00:00Z",
+  "categoryId": 1
+}
+
+### Get all tasks (paginated)
+GET {{baseUrl}}/tasks?pageNumber=1&pageSize=10
+
+### Filter tasks: pending + high priority, sorted by due date
+GET {{baseUrl}}/tasks?status=Pending&priority=High&sortBy=duedate&sortDirection=asc
+
+### Search tasks
+GET {{baseUrl}}/tasks?search=API
+
+### Get overdue tasks
+GET {{baseUrl}}/tasks?overdue=true
+
+### Get a task by id
+GET {{baseUrl}}/tasks/1
+
+### Update a task
+PUT {{baseUrl}}/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Finish API documentation",
+  "description": "Write README and Swagger annotations",
+  "priority": "Urgent",
+  "status": "InProgress",
+  "dueDate": "2026-08-20T00:00:00Z",
+  "categoryId": 1
+}
+
+### Update only the status of a task
+PATCH {{baseUrl}}/tasks/1/status
+Content-Type: application/json
+
+{
+  "status": "Completed"
+}
+
+### Delete a task
+DELETE {{baseUrl}}/tasks/1
